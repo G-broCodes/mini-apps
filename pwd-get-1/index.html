@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WinFakeLogin</title>
+  <style>
+    body {
+      overflow: hidden;
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .bg-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+    .win-bg-img{
+      width: 100%;
+      height: 100%;
+      display: block; /* Removes tiny whitespace gap underneath */
+      object-fit: cover;
+    }
+    .login-bg-fade {
+      filter: brightness(60%);
+    }
+    #fake-browser {
+      width: 100%;
+      height: auto;
+      position: relative;
+    }
+    #fake-browser > img {
+      display: block; /* Removes tiny whitespace gap underneath */
+    }
+    #login-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateY(-20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+    }
+    .hide {
+        display: none !important;
+    }
+    .password-form {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+
+    .password-form label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .password-form input {
+      background-color: rgba(172, 187, 174, 0.45);
+      border: 1px solid rgba(172, 187, 174, 0.8);
+      border-radius: 0;
+      padding: 0.4rem 0.6rem;
+      color: rgb(172, 187, 174);
+      border-right: none;
+    }
+    
+    .password-form input::placeholder {
+      color: rgb(172, 187, 174);
+      opacity: 1;
+    }
+    
+    .password-form .submit-btn {
+      background-color: rgba(172, 187, 174, 0.45);
+      border: 1px solid rgba(172, 187, 174, 0.8);
+      border-radius: 0;
+      padding: 0.4rem 0.75rem;
+      color: rgb(235, 240, 236);
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    
+    .password-form input:focus,
+    .password-form input:focus-visible,
+    .password-form .submit-btn:focus,
+    .password-form .submit-btn:focus-visible,
+    .password-form .submit-btn:active {
+      outline: none;
+      box-shadow: none;
+    }
+    
+    .close-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0;
+      line-height: 0;
+      cursor: pointer;
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 20;
+    }
+    .close-btn .img-hover {
+      display: none;
+    }
+    .close-btn:hover .img-default {
+      display: none;
+    }
+    .close-btn:hover .img-hover {
+      display: block;
+    }
+    
+    #pwd-display {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: fit-content;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 60px;
+      padding: 0 20px;
+      color: #38bdf8;
+      background-color: #1e293b;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      border-radius: 6px;
+    }
+    
+    .username-display {
+      font-size: 32px;
+      padding: 0px;
+      margin-top: -30px;
+      margin-bottom: 7px;
+      color: #ffffff;
+    }
+    
+    .welcome-text {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      padding: 0px;
+      margin: 0px;
+      color: #ffffff;
+    }
+    
+    .win-loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px; /* Space between spinner and WELCOME */
+      z-index: 15;
+    }
+    
+    .win-spinner {
+        position: relative;
+        width: 36px;
+        height: 36px;
+    }
+
+    .win-spinner span {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: rotate(225deg);
+      animation: win-spinner-orbit 4.5s infinite;
+    }
+
+    .win-spinner span::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .win-spinner span:nth-child(2) { animation-delay: 180ms; }
+    .win-spinner span:nth-child(3) { animation-delay: 360ms; }
+    .win-spinner span:nth-child(4) { animation-delay: 540ms; }
+    .win-spinner span:nth-child(5) { animation-delay: 720ms; }
+
+    @keyframes win-spinner-orbit {
+      0%   { transform: rotate(225deg); opacity: 1; animation-timing-function: ease-out; }
+      7%   { transform: rotate(345deg); animation-timing-function: linear; }
+      30%  { transform: rotate(455deg); animation-timing-function: ease-in-out; }
+      39%  { transform: rotate(690deg); animation-timing-function: linear; }
+      70%  { transform: rotate(815deg); opacity: 1; animation-timing-function: ease-out; }
+      75%  { transform: rotate(945deg); animation-timing-function: ease-out; }
+      76%  { transform: rotate(945deg); opacity: 0; }
+      100% { transform: rotate(945deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-container">
+    <img id="win-bg-img" class="win-bg-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWyaGVDVXnTXxgeYMB59un911nRUrZzu8KTPd3TYInng">
+    <div id="login-box" class="hide">
+      <img id="user-overlay" src="https://github.com/G-broCodes/my-image-host/blob/main/pwd-get-1/image-removebg-preview.png?raw=true" alt="user-overlay.png">
+      <div class="username-display">QUEEN</div>
+      <form id="pwd-form" class="password-form" novalidate>
+         <input type="password" name="password" placeholder="Password" required>
+         <button type="submit" class="submit-btn">&rarr;</button>
+      </form>
+    </div>
+    <div class="win-loader hide">
+      <div class="win-spinner">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="welcome-text">WELCOME</div>
+    </div>
+  </div>
+  
+  <div id="fake-browser" class="hide">
+      <img src="https://raw.githubusercontent.com/G-broCodes/my-image-host/refs/heads/main/pwd-get-1/Screenshot%202026-11-29%20150317.png" alt="browser.png">
+      <button id="browser-close-btn" class="close-btn">
+        <img class="img-default" src="https://github.com/G-broCodes/my-image-host/blob/main/pwd-get-1/Screenshot%202026-11-29%20172402.png?raw=true" alt="Close">
+        <img class="img-hover" src="https://github.com/G-broCodes/my-image-host/blob/main/pwd-get-1/Screenshot%202026-11-29%20172113.png?raw=true" alt="Close Hover">
+      </button>
+  </div>
+  
+  <div id="pwd-display" class="hide"></div>
+  
+  <script>
+    let onLogin = false;
+    let password = "";
+
+    document.addEventListener('keyup', (event) => {
+      if (event.code === 'Space') {
+        event.preventDefault();
+        loginStuff();
+      }
+    });
+
+    document.addEventListener('click', () => {
+      loginStuff();
+    });
+
+    function loginStuff() {
+      if (!onLogin) {
+        onLogin = true;
+        document.getElementById('win-bg-img').classList.add('login-bg-fade');
+        document.getElementById('login-box').classList.remove('hide');
+        // Automatically focus the password box when it appears
+        document.querySelector('#pwd-form input[name="password"]').focus();
+      }
+    }
+
+    document.getElementById('pwd-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      
+      // Swap the password form for the Windows loading circle
+      document.getElementById('login-box').classList.add('hide');
+      document.querySelector('.win-loader').classList.remove('hide');
+      
+      if (event.target.checkValidity()) {
+        const passwordInput = event.target.elements.password;
+        password = passwordInput.value;
+
+        // Wait 2.5 seconds (2500ms), then switch to #fake-browser
+        setTimeout(() => {
+          document.querySelector('.bg-container').classList.add('hide');
+          document.getElementById('fake-browser').classList.remove('hide');
+        }, 2500);
+        
+      } else {
+        // Wait 2.5 seconds (2500ms), then switch to the #pwd-form
+        setTimeout(() => {
+          document.querySelector('.win-loader').classList.add('hide');
+          document.getElementById('login-box').classList.remove('hide');
+          
+          // Focus the password box and make the user retry the form
+          document.querySelector('#pwd-form input[name="password"]').focus();
+        }, 2500);
+      }
+    });
+    
+    document.getElementById('browser-close-btn').addEventListener('click', () => {
+      const pwdDisplay = document.getElementById('pwd-display');
+      pwdDisplay.innerHTML = 'Password: ' + password + '<br>Remember the password and delete this tab ASAP after you get the password to prevent someone from stealing it.';
+      document.getElementById('fake-browser').classList.add('hide');
+      pwdDisplay.classList.remove("hide");
+    });
+  </script>
+</body>
+</html>
