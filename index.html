@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directory Index</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --hover: #f1f5f9;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --surface: #1e293b;
+                --border: #334155;
+                --text-main: #f8fafc;
+                --text-muted: #94a3b8;
+                --accent: #60a5fa;
+                --hover: #334155;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .path {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .directory-list {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            list-style: none;
+        }
+
+        .directory-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .directory-item:last-child {
+            border-bottom: none;
+        }
+
+        .directory-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.875rem 1.25rem;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: background-color 0.15s ease;
+        }
+
+        .directory-link:hover {
+            background-color: var(--hover);
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon {
+            font-size: 1.25rem;
+            user-select: none;
+        }
+
+        .item-name {
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .directory-link:hover .item-name {
+            text-decoration: underline;
+        }
+
+        .item-meta {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Miniapp Hub</h1>
+            <div class="path">Index of /</div>
+        </header>
+
+        <ul class="directory-list">
+            <li class="directory-item">
+                <a href="./flow-time/" class="directory-link">
+                    <div class="item-left">
+                        <span class="item-name">flow-time.html</span>
+                    </div>
+                    <span class="item-meta">Time Manager</span>
+                </a>
+            </li>
+        </ul>
+        <ul class="directory-list">
+            <li class="directory-item">
+                <a href="./pwd-get/" class="directory-link">
+                    <div class="item-left">
+                        <span class="item-name">pwd-get.html</span>
+                    </div>
+                    <span class="item-meta">Windows Password Phisher</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>
